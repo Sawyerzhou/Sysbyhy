@@ -1,0 +1,575 @@
+<html style="height: auto; min-height: 100%;">
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   白月销售管理系统
+  </title>
+  <meta charset="utf-8"/>
+  <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+  <!-- Tell the browser to be responsive to screen width -->
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"/>
+  <link href="/cdnjs/twitter-bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="/cdnjs/font-awesome/4.7.0/css/font-awesome.css" rel="stylesheet"/>
+  <!-- Ionicons -->
+  <!-- <link rel="stylesheet" href="/cdnjs/ionicons/2.0.0/css/ionicons.min.css"> -->
+  <!-- Theme style -->
+  <link href="/cdnjs/admin-lte/2.4.8/css/AdminLTE.min.css" rel="stylesheet"/>
+  <!-- AdminLTE Skins. We have chosen the skin-blue for this starter
+          page. However, you can choose any other skin. Make sure you
+          apply the skin class to the body tag so the changes take effect. -->
+  <link href="/cdnjs/admin-lte/2.4.8/css/skins/skin-blue-light.min.css" rel="stylesheet"/>
+  <!-- Google Font -->
+  <!-- <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic"> -->
+  <script src="/cdnjs/babel-polyfill/6.9.1/polyfill.min.js">
+  </script>
+  <script src="/cdnjs/jquery/3.5.1/jquery.min.js">
+  </script>
+  <script src="/cdnjs/twitter-bootstrap/3.3.7/js/bootstrap.min.js">
+  </script>
+  <script src="/cdnjs/admin-lte/2.4.8/js/adminlte.min.js">
+  </script>
+  <style>
+   h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family:  Microsoft Yahei,'Source Sans Pro',sans-serif !important;
+    }
+
+    .box-header{
+        text-align: center;
+    }
+
+    .content {
+    
+    padding: 0  65px;
+    max-width: 90%;
+    }
+
+
+    .content-wrapper {
+        background-color: #f6f6f6;
+    }
+
+    .search-result-item{
+        outline: green solid 1px;
+        margin-bottom: 1em;
+        padding:.01em .02em 0 0;
+    }
+
+    .search-result-item-field{
+        margin: 1em; 
+    }
+
+    .search-result-item-actionbar{
+        background-color: #e6efdf
+    }
+
+    .search-result-item-field-name{
+        color:darkgreen;
+        font-weight: bold;
+    }
+    
+    .btn-group > .btn-xs {
+        margin: .2em .5em;
+    }
+
+    .pagination>.active>a, .pagination>.active>a:focus, .pagination>.active>a:hover, .pagination>.active>span, .pagination>.active>span:focus, .pagination>.active>span:hover {
+        z-index: 0;
+    }
+
+    .btn-outlined.btn-green {
+        background: none;
+        border: 1px solid #488c6c;
+        color: #488c6c;
+    }
+
+    .btn-green:hover, .btn-green:focus, .btn-green:active, .btn-green.active, .open .dropdown-toggle.btn-green {
+        color: #ffffff;
+        background-color: #3a7157;
+        border-color: #305d48;
+    }
+  </style>
+ </head>
+ <body class="skin-blue-light sidebar-mini" style='font-family: "Microsoft Yahei", Helvetica, Arial, sans-serif; height: auto; min-height: 100%;'>
+  <div classname="wrapper" id="root">
+   <header class="main-header">
+    <a class="logo">
+     <span class="logo-mini">
+      <b>
+       白月黑羽
+      </b>
+     </span>
+     <span class="logo-lg">
+      白月黑羽
+      <b>
+       SMS
+      </b>
+     </span>
+    </a>
+    <nav class="navbar navbar-static-top" role="navigation">
+     <a class="sidebar-toggle" data-toggle="push-menu" href="#" role="button">
+      <span class="sr-only">
+       Toggle navigation
+      </span>
+     </a>
+     <div class="navbar-custom-menu">
+      <ul class="nav navbar-nav">
+       <li class="dropdown messages-menu">
+        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+         <i class="fa fa-envelope-o">
+         </i>
+         <span class="label label-success">
+          4
+         </span>
+        </a>
+        <ul class="dropdown-menu">
+         <li class="header">
+          你有 4 条信息
+         </li>
+         <li>
+          <ul class="menu">
+           <li>
+            <a href="#">
+             <div class="pull-left">
+              <img alt="User Image" class="img-circle" src="/cdnjs/admin-lte/2.4.8/img/avatar.png"/>
+             </div>
+             <h4>
+              白月黑羽
+              <small>
+               <i class="fa fa-clock-o">
+               </i>
+               5 mins
+              </small>
+             </h4>
+             <p>
+              白月黑羽版权所有 www.python3.vip
+             </p>
+            </a>
+           </li>
+          </ul>
+         </li>
+         <li class="footer">
+          <a href="#">
+           See All Messages
+          </a>
+         </li>
+        </ul>
+       </li>
+       <li class="dropdown user user-menu">
+        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+         <img alt="User Image" class="user-image" src="/cdnjs/admin-lte/2.4.8/img/avatar.png"/>
+         <span class="hidden-xs">
+          管理员
+         </span>
+        </a>
+        <ul class="dropdown-menu">
+         <li class="user-header">
+          <img alt="User Image" class="img-circle" src="/cdnjs/admin-lte/2.4.8/img/avatar.png"/>
+          <p>
+           管理员
+           <small>
+            2018-10-1 注册
+           </small>
+          </p>
+         </li>
+         <li class="user-body">
+          <div class="row">
+           <div class="col-xs-4 text-center">
+            <a href="#">
+             Followers
+            </a>
+           </div>
+           <div class="col-xs-4 text-center">
+            <a href="#">
+             Sales
+            </a>
+           </div>
+           <div class="col-xs-4 text-center">
+            <a href="#">
+             Friends
+            </a>
+           </div>
+          </div>
+         </li>
+         <li class="user-footer">
+          <div class="pull-left">
+           <a class="btn btn-default btn-flat" href="#">
+            信息
+           </a>
+          </div>
+          <div class="pull-right">
+           <a class="btn btn-default btn-flat">
+            退出登录
+           </a>
+          </div>
+         </li>
+        </ul>
+       </li>
+       <li>
+        <a data-toggle="control-sidebar" href="#">
+         <i class="fa fa-gears">
+         </i>
+        </a>
+       </li>
+      </ul>
+     </div>
+    </nav>
+   </header>
+   <aside class="main-sidebar">
+    <section class="sidebar">
+     <div class="user-panel">
+      <div class="pull-left image">
+       <img alt="User Image" class="img-circle" src="/cdnjs/admin-lte/2.4.8/img/avatar.png"/>
+      </div>
+      <div class="pull-left info">
+       <p>
+        管理员
+       </p>
+       <a href="#">
+        <i class="fa fa-circle text-success">
+        </i>
+        在线
+       </a>
+      </div>
+     </div>
+     <ul class="sidebar-menu tree" data-widget="tree">
+      <li class="header">
+       操作菜单
+      </li>
+      <li>
+       <a href="#/customers">
+        <i class="fa fa-user">
+        </i>
+        <span>
+         客户
+        </span>
+       </a>
+      </li>
+      <li>
+       <a href="#/medicines">
+        <i class="fa fa-plus">
+        </i>
+        <span>
+         药品
+        </span>
+       </a>
+      </li>
+      <li>
+       <a href="#/orders">
+        <i class="fa fa-paperclip">
+        </i>
+        <span>
+         订单
+        </span>
+       </a>
+      </li>
+      <li class="treeview">
+       <a href="#">
+        <i class="fa fa-bar-chart">
+        </i>
+        <span>
+         其它菜单
+        </span>
+        <span class="pull-right-container">
+         <i class="fa fa-angle-left pull-right">
+         </i>
+        </span>
+       </a>
+       <ul class="treeview-menu" style="display: none;">
+        <li>
+         <a href="#">
+          Link in level 2
+         </a>
+        </li>
+        <li>
+         <a href="#">
+          Link in level 2
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </section>
+   </aside>
+   <div class="content-wrapper" style="min-height: 1217.2px;">
+    <section class="content-header">
+     <h1>
+      <small>
+      </small>
+     </h1>
+    </section>
+    <section class="content container-fluid">
+     <div class="col-lg-12 col-md-12 col-sm-12 add-one-area" style="border: 1px dotted rgb(153, 153, 153); padding: 1em;">
+      <button class="btn btn-green btn-outlined btn-md" style="display: block;" type="button">
+       <span class="glyphicon glyphicon-plus">
+       </span>
+       添加客户
+      </button>
+      <div class="col-lg-8 col-md-8 col-sm-8">
+       <div style="margin-top: 1em;">
+        客户名
+        <input class="form-control" value=""/>
+       </div>
+       <div style="margin-top: 1em;">
+        联系电话
+        <input class="form-control" value=""/>
+       </div>
+       <div style="margin-top: 1em;">
+        地址
+        <textarea class="form-control"></textarea>
+       </div>
+      </div>
+      <div class="col-lg-12 col-md-12 col-sm-12" style="margin-top: 20px;">
+       <button class="btn btn-green btn-outlined btn-xs" type="button">
+        创建
+       </button>
+       <button class="btn btn-green btn-outlined btn-xs" type="button">
+        取消
+       </button>
+      </div>
+     </div>
+     <div class="row" style="margin: 0px 0px 1em;">
+      <div class="input-group" style="width: 30%; margin: 20px 1em 0px 0px; float: left;">
+       <input class="form-control" placeholder="请输入关键词搜索" type="text"/>
+       <div class="input-group-btn">
+        <button class="btn btn-info" id="btn_search_exams">
+         <i class="glyphicon glyphicon-search">
+         </i>
+        </button>
+       </div>
+      </div>
+      <ul class="pagination">
+       <li class="disabled">
+        <a class="" href="#">
+         首页
+        </a>
+       </li>
+       <li class="disabled">
+        <a class="" href="#">
+         &lt;-
+        </a>
+       </li>
+       <li class="active">
+        <a class="undefined" href="#">
+         1
+        </a>
+       </li>
+       <li class="">
+        <a class="" href="#">
+         2
+        </a>
+       </li>
+       <li class="">
+        <a class="" href="#">
+         3
+        </a>
+       </li>
+       <li class="">
+        <a class="" href="#">
+         -&gt;
+        </a>
+       </li>
+       <li class="">
+        <a class="" href="#">
+         尾页
+        </a>
+       </li>
+      </ul>
+     </div>
+     <div class="search-result-item">
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        客户名：
+       </span>
+       <span>
+        深圳市龙华区人民医院
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        联系电话：
+       </span>
+       <span>
+        26553133
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        地址：
+       </span>
+       <span>
+        深圳市龙华区建设东路
+       </span>
+      </div>
+      <div class="search-result-item-actionbar">
+       <div class="btn-group btn-group-sm" data-toggle="buttons">
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         编辑
+        </label>
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         删除
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="search-result-item">
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        客户名：
+       </span>
+       <span>
+        深圳市南山区人民医院
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        联系电话：
+       </span>
+       <span>
+        26553111
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        地址：
+       </span>
+       <span>
+        桃园路89号
+       </span>
+      </div>
+      <div class="search-result-item-actionbar">
+       <div class="btn-group btn-group-sm" data-toggle="buttons">
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         编辑
+        </label>
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         删除
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="search-result-item">
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        客户名：
+       </span>
+       <span>
+        香港大学深圳医院
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        联系电话：
+       </span>
+       <span>
+        86913333
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        地址：
+       </span>
+       <span>
+        海园一路1号
+       </span>
+      </div>
+      <div class="search-result-item-actionbar">
+       <div class="btn-group btn-group-sm" data-toggle="buttons">
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         编辑
+        </label>
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         删除
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="search-result-item">
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        客户名：
+       </span>
+       <span>
+        南方医科大学深圳医院
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        联系电话：
+       </span>
+       <span>
+        23329999
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        地址：
+       </span>
+       <span>
+        新湖路1333号
+       </span>
+      </div>
+      <div class="search-result-item-actionbar">
+       <div class="btn-group btn-group-sm" data-toggle="buttons">
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         编辑
+        </label>
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         删除
+        </label>
+       </div>
+      </div>
+     </div>
+     <div class="search-result-item">
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        客户名：
+       </span>
+       <span>
+        深圳市第三人民医院
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        联系电话：
+       </span>
+       <span>
+        61222333
+       </span>
+      </div>
+      <div class="search-result-item-field">
+       <span class="search-result-item-field-name">
+        地址：
+       </span>
+       <span>
+        深圳市龙岗区布澜路29号
+       </span>
+      </div>
+      <div class="search-result-item-actionbar">
+       <div class="btn-group btn-group-sm" data-toggle="buttons">
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         编辑
+        </label>
+        <label class="btn-green btn-outlined btn-xs" type="button">
+         删除
+        </label>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+   <footer class="main-footer">
+    <div class="pull-right hidden-xs">
+     <a href="http://www.byhy.net" target="_blank">
+      本网站仅供白月黑羽教学使用，点击学习教程
+     </a>
+    </div>
+    <a href="http://www.byhy.net" target="_blank">
+     白月黑羽版权所有
+    </a>
+   </footer>
+  </div>
+  <script src="index.js?da2d77692f92dc8bc168" type="text/javascript">
+  </script>
+ </body>
+</html>
